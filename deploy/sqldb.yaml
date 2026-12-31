@@ -1,15 +1,4 @@
-apiVersion: v1
-data:
-  azurestorageaccountname: c3RwaXNoYXJwZGV2YXNl
-  azurestorageaccountkey: b1lyRldSbmdWQlhuSzlkZmVuNEZ4Q3hKN0IrTVFRa0tWYUY1K2JMUU9xZFp1UWF1Sk9Td1N2WVhzTjJFV3FCYkYzS0Z1VmE2Q0Q3WitBU3RMOHdxRVE9PQ==
-kind: Secret
-metadata:
-  name: azure-secret
-  namespace: sqlserver-dev
-type: Opaque
-
----
-
+# Needs the secrets azure-secret and mssql-secret in the namespace sqlserver-dev. The README shows how to create them.
 apiVersion: v1
 kind: PersistentVolume
 metadata:
@@ -82,7 +71,10 @@ spec:
         - name: ACCEPT_EULA
           value: "Y"
         - name: MSSQL_SA_PASSWORD
-          value: SqlServerPassword123!
+          valueFrom:
+            secretKeyRef:
+              name: mssql-secret
+              key: sa-password
         volumeMounts:
         - name: mssqldb
           mountPath: /var/opt/mssql
